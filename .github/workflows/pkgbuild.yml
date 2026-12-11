@@ -42,6 +42,9 @@ jobs:
           pkgver=$(grep -m1 '^pkgver=' "packages/$package/PKGBUILD" | cut -d= -f2- | tr -d '"')
           pkgrel=$(grep -m1 '^pkgrel=' "packages/$package/PKGBUILD" | cut -d= -f2- | tr -d '"')
           echo "package=$package" >> "$GITHUB_OUTPUT"
+          cat packages/$package/PKGBUILD
+          ## Add Ntsync
+          sed -i '33c\echo "CONFIG_NTSYNC=y" >> ./arch/arm64/configs/nabu_defconfig' packages/$package/PKGBUILD
           echo "version=${pkgver}-${pkgrel}" >> "$GITHUB_OUTPUT"
 
       - name: Install tools (Arch)
